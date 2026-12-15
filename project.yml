@@ -1,0 +1,125 @@
+# Proyecto de Xcode generado con XcodeGen (https://github.com/yonaskolb/XcodeGen).
+#   brew install xcodegen && xcodegen generate && open ZazaMoving.xcodeproj
+name: ZazaMoving
+options:
+  bundleIdPrefix: es.zazamoving
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+  developmentLanguage: es
+  groupSortPosition: top
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    # Pon aquí tu equipo de desarrollo (o elígelo en Signing & Capabilities).
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+packages:
+  ZazaCore:
+    path: Packages/ZazaCore
+  MapLibre:
+    url: https://github.com/maplibre/maplibre-gl-native-distribution
+    from: 6.0.0
+
+targets:
+  ZazaMoving:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+      - path: Shared
+      - path: Resources/Localizable.xcstrings
+      - path: Resources/InfoPlist.xcstrings
+      - path: Resources/Assets.xcassets
+      # Carpetas enteras: conservan su estructura dentro del paquete (map/, glyphs/, licences/).
+      - path: Resources/map
+        type: folder
+      - path: Resources/glyphs
+        type: folder
+      - path: Resources/licences
+        type: folder
+      # Red de bus (GTFS de Avanza) y calles (OpenStreetMap) para las rutas calculadas en el móvil.
+      - path: Resources/bus
+        type: folder
+      - path: Resources/streets
+        type: folder
+    dependencies:
+      - package: ZazaCore
+        product: ZazaCore
+      - package: MapLibre
+        product: MapLibre
+      - target: ZazaWidgets
+        embed: true
+    entitlements:
+      path: Config/ZazaMoving.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.es.zazamoving.ios
+    info:
+      path: Config/ZazaMoving-Info.plist
+      properties:
+        CFBundleDisplayName: ZazaMoving
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSLocationWhenInUseUsageDescription: La ubicación sirve para ordenar las paradas por cercanía, centrar el mapa y seguir tus rutas. No sale del teléfono.
+        NSLocationAlwaysAndWhenInUseUsageDescription: Mientras sigues una ruta, la ubicación sirve para avisarte de tu parada aunque bloquees el móvil. No sale del teléfono.
+        UIBackgroundModes:
+          - location
+        CFBundleURLTypes:
+          - CFBundleURLName: es.zazamoving.ios
+            CFBundleURLSchemes:
+              - zazamoving
+        NSSupportsLiveActivities: true
+        NSSupportsLiveActivitiesFrequentUpdates: false
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: es.zazamoving.ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+    scheme:
+      testTargets: []
+
+  ZazaWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Widget
+      - path: Shared
+      - path: Resources/Localizable.xcstrings
+    dependencies:
+      - package: ZazaCore
+        product: ZazaCore
+      - sdk: SwiftUI.framework
+      - sdk: WidgetKit.framework
+      - sdk: AppIntents.framework
+    entitlements:
+      path: Config/ZazaWidgets.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.es.zazamoving.ios
+    info:
+      path: Config/ZazaWidgets-Info.plist
+      properties:
+        CFBundleDisplayName: ZazaMoving
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: es.zazamoving.ios.widgets
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: "1,2"

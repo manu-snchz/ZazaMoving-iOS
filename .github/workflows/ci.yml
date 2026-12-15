@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  core-tests:
+    name: Tests del núcleo (ZazaCore)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: swift test
+        working-directory: Packages/ZazaCore
+        run: swift test
+
+  build-app:
+    name: Compilar la app (simulador, sin firmar)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar XcodeGen
+        run: brew install xcodegen
+      - name: Generar el proyecto
+        run: xcodegen generate
+      - name: Compilar
+        run: |
+          xcodebuild \
+            -project ZazaMoving.xcodeproj \
+            -scheme ZazaMoving \
+            -destination 'generic/platform=iOS Simulator' \
+            -skipPackagePluginValidation \
+            CODE_SIGNING_ALLOWED=NO \
+            build | tee build.log
+          exit ${PIPESTATUS[0]}
+      - name: Guardar el log si falla
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log

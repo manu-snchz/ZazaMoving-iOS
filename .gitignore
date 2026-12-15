@@ -1,0 +1,21 @@
+# Proyecto de Xcode: lo genera XcodeGen a partir de project.yml (`xcodegen generate`)
+*.xcodeproj
+*.xcworkspace
+# Info.plist generados por XcodeGen
+Config/*-Info.plist
+
+# Xcode y Swift Package Manager
+xcuserdata/
+DerivedData/
+build/
+.build/
+.swiftpm/
+Package.resolved
+*.xcresult
+
+# macOS
+.DS_Store
+
+# Ficheros temporales de la transferencia
+_to_delete/
+*.tar.gz

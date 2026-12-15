@@ -1,0 +1,8 @@
+# Datos binarios del mapa y de las rutas: sin diffs ni conversión de finales de línea
+*.mbtiles binary
+*.bin binary
+*.pbf binary
+*.png binary
+# Catálogos de cadenas generados por tools/make_strings.py
+*.xcstrings linguist-generated=true
+Resources/glyphs/** linguist-vendored=true

@@ -1,0 +1,122 @@
+{
+ "totalCount": 50,
+ "start": 0,
+ "rows": 4,
+ "result": [
+  {
+   "id": "102",
+   "uri": "http://www.zaragoza.es/ciudad/viapublica/movilidad/detalle_Tranvia?oid=102",
+   "title": "AVENIDA DE LA ACADEMIA",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.8707787699110215,
+     41.687216424958216
+    ]
+   },
+   "lastUpdated": "2026-12-01T17:21:01",
+   "mensajes": [
+    "SERVICIO INTERRUMPIDO ENTRE PLAZA ESPAÑA Y CESAR AUGUSTO POR INCIDENCIA. BUS ALTERNATIVO TR",
+    ".PUEDE CONSULTAR EL NIVEL DE OCUPACION EN TIEMPO REAL CON EL CODIGO QR DE PARADA.",
+    ".www.tranviasdezaragoza.es     Telefono Atencion al Cliente: 900 920 700"
+   ],
+   "icon": "http://www.zaragoza.es/contenidos/iconos/tranvia.png",
+   "description": "<ul><li>Mensajes:<ul><li>.PUEDE CONSULTAR EL NIVEL DE OCUPACION EN TIEMPO REAL CON EL CODIGO QR DE PARADA.</li><li>.www.tranviasdezaragoza.es     Telefono Atencion al Cliente: 900 920 700</li></ul></li></ul><p>Actualizado: 17:21</p>"
+  },
+  {
+   "id": "302",
+   "uri": "http://www.zaragoza.es/ciudad/viapublica/movilidad/detalle_Tranvia?oid=302",
+   "title": "JUSLIBOL",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.884626111810379,
+     41.68681362815634
+    ]
+   },
+   "lastUpdated": "2026-12-01T17:21:01",
+   "mensajes": [
+    "SERVICIO INTERRUMPIDO ENTRE PLAZA ESPAÑA Y CESAR AUGUSTO POR INCIDENCIA. BUS ALTERNATIVO TR",
+    ".PUEDE CONSULTAR EL NIVEL DE OCUPACION EN TIEMPO REAL CON EL CODIGO QR DE PARADA.",
+    ".www.tranviasdezaragoza.es     Telefono Atencion al Cliente: 900 920 700"
+   ],
+   "icon": "http://www.zaragoza.es/contenidos/iconos/tranvia.png",
+   "destinos": [
+    {
+     "linea": "L1",
+     "destino": "AVENIDA ACADEMIA",
+     "minutos": 0
+    },
+    {
+     "linea": "L1",
+     "destino": "AVENIDA ACADEMIA",
+     "minutos": 3
+    }
+   ],
+   "description": "<ul><li>Destinos:<ul><li>L1: AVENIDA ACADEMIA: 0 minutos</li><li>L1: AVENIDA ACADEMIA: 3 minutos</li></ul></li><li>Mensajes:<ul><li>.PUEDE CONSULTAR EL NIVEL DE OCUPACION EN TIEMPO REAL CON EL CODIGO QR DE PARADA.</li><li>.www.tranviasdezaragoza.es     Telefono Atencion al Cliente: 900 920 700</li></ul></li></ul><p>Actualizado: 17:21</p>"
+  },
+  {
+   "id": "201",
+   "uri": "http://www.zaragoza.es/ciudad/viapublica/movilidad/detalle_Tranvia?oid=201",
+   "title": "PARQUE GOYA",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.878704035935457,
+     41.68684900398003
+    ]
+   },
+   "lastUpdated": "2026-12-01T17:21:01",
+   "mensajes": [
+    "SERVICIO INTERRUMPIDO ENTRE PLAZA ESPAÑA Y CESAR AUGUSTO POR INCIDENCIA. BUS ALTERNATIVO TR",
+    ".PUEDE CONSULTAR EL NIVEL DE OCUPACION EN TIEMPO REAL CON EL CODIGO QR DE PARADA.",
+    ".www.tranviasdezaragoza.es     Telefono Atencion al Cliente: 900 920 700"
+   ],
+   "icon": "http://www.zaragoza.es/contenidos/iconos/tranvia.png",
+   "destinos": [
+    {
+     "linea": "L1",
+     "destino": "MAGO DE OZ",
+     "minutos": 0
+    },
+    {
+     "linea": "L1",
+     "destino": "MAGO DE OZ",
+     "minutos": 5
+    }
+   ],
+   "description": "<ul><li>Destinos:<ul><li>L1: MAGO DE OZ: 0 minutos</li><li>L1: MAGO DE OZ: 5 minutos</li></ul></li><li>Mensajes:<ul><li>.PUEDE CONSULTAR EL NIVEL DE OCUPACION EN TIEMPO REAL CON EL CODIGO QR DE PARADA.</li><li>.www.tranviasdezaragoza.es     Telefono Atencion al Cliente: 900 920 700</li></ul></li></ul><p>Actualizado: 17:21</p>"
+  },
+  {
+   "id": "202",
+   "uri": "http://www.zaragoza.es/ciudad/viapublica/movilidad/detalle_Tranvia?oid=202",
+   "title": "PARQUE GOYA",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.8787101785601839,
+     41.68673171405406
+    ]
+   },
+   "lastUpdated": "2026-12-01T17:21:01",
+   "mensajes": [
+    ".PUEDE CONSULTAR EL NIVEL DE OCUPACION EN TIEMPO REAL CON EL CODIGO QR DE PARADA.",
+    ".www.tranviasdezaragoza.es     Telefono Atencion al Cliente: 900 920 700"
+   ],
+   "icon": "http://www.zaragoza.es/contenidos/iconos/tranvia.png",
+   "destinos": [
+    {
+     "linea": "L1",
+     "destino": "AVENIDA ACADEMIA",
+     "minutos": 1
+    },
+    {
+     "linea": "L1",
+     "destino": "AVENIDA ACADEMIA",
+     "minutos": 4
+    }
+   ],
+   "description": "<ul><li>Destinos:<ul><li>L1: AVENIDA ACADEMIA: 1 minutos</li><li>L1: AVENIDA ACADEMIA: 4 minutos</li></ul></li><li>Mensajes:<ul><li>.PUEDE CONSULTAR EL NIVEL DE OCUPACION EN TIEMPO REAL CON EL CODIGO QR DE PARADA.</li><li>.www.tranviasdezaragoza.es     Telefono Atencion al Cliente: 900 920 700</li></ul></li></ul><p>Actualizado: 17:21</p>"
+  }
+ ]
+}
