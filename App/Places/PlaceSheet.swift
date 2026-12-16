@@ -65,11 +65,11 @@ struct PlaceSheet: View {
                 let subtitle = [point.category, point.detail.isEmpty ? saved?.address : point.detail]
                     .compactMap { $0 }.filter { !$0.isEmpty }.joined(separator: " · ")
                 if !subtitle.isEmpty {
-                    Text(subtitle).font(.subheadline).foregroundStyle(.secondary)
+                    Text(subtitle).font(.subheadline).foregroundStyle(Color.textSecondary)
                 }
                 if let here = model.location.coordinate {
                     Text(verbatim: formatDistance(here.distance(to: point.position)))
-                        .font(.subheadline).foregroundStyle(.secondary)
+                        .font(.subheadline).foregroundStyle(Color.textSecondary)
                 }
             }
             Spacer(minLength: 0)
@@ -79,7 +79,7 @@ struct PlaceSheet: View {
                 Image(systemName: "xmark.circle.fill")
                     .font(.title2)
                     .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel(Text("common.close"))
@@ -232,7 +232,7 @@ struct PlaceSheet: View {
             if !place.folder.isEmpty {
                 Label(place.folder, systemImage: "folder")
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
             Button("place.delete", role: .destructive) { confirmingDelete = true }
         }

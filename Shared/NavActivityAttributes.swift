@@ -19,6 +19,12 @@ struct NavActivityAttributes: ActivityAttributes {
         var arrival: Date
         /// Cronómetro de la Bizi, desde que se cogió.
         var bikeSince: Date?
+        /// Minutos en bici (sin segundos).
+        var bikeMinutes: Int?
+        /// Lo que toca después ("Luego: tranvía L1 → Academia").
+        var next: String?
+        /// Parte del viaje hecha, de 0 a 1 (por la hora).
+        var progress: Double
         var arrived: Bool
     }
 

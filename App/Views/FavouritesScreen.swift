@@ -101,12 +101,12 @@ private struct FavouriteRow: View {
     private var arrivals: some View {
         switch loader.phase {
         case .loading:
-            Text("favourites.loading").font(.footnote).foregroundStyle(.secondary)
+            Text("favourites.loading").font(.footnote).foregroundStyle(Color.textSecondary)
         case .loaded(let value):
             list(value)
         case .failed(let error, let last):
             if let last { list(last) } else {
-                Text(error.shortKey).font(.footnote).foregroundStyle(.secondary)
+                Text(error.shortKey).font(.footnote).foregroundStyle(Color.textSecondary)
             }
         }
     }
@@ -115,7 +115,7 @@ private struct FavouriteRow: View {
     private func list(_ value: StopArrivals) -> some View {
         let next = Array(value.sorted().prefix(3))
         if next.isEmpty {
-            Text("favourites.no_times").font(.footnote).foregroundStyle(.secondary)
+            Text("favourites.no_times").font(.footnote).foregroundStyle(Color.textSecondary)
         } else {
             VStack(spacing: 6) {
                 ForEach(Array(next.enumerated()), id: \.offset) { _, arrival in

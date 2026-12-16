@@ -84,10 +84,10 @@ struct PlaceSearchView: View {
                     if searching {
                         HStack(spacing: 8) {
                             ProgressView()
-                            Text("search.searching").foregroundStyle(.secondary)
+                            Text("search.searching").foregroundStyle(Color.textSecondary)
                         }
                     } else if merged.isEmpty {
-                        Text(LocalizedStringKey(failed ? "search.failed" : "search.nothing")).foregroundStyle(.secondary)
+                        Text(LocalizedStringKey(failed ? "search.failed" : "search.nothing")).foregroundStyle(Color.textSecondary)
                     }
                     if thorough.isEmpty && !searching {
                         Button {
@@ -155,7 +155,7 @@ struct PlaceRow: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(name).lineLimit(2)
                 if !detail.isEmpty {
-                    Text(detail).font(.caption).foregroundStyle(.secondary).lineLimit(2)
+                    Text(detail).font(.caption).foregroundStyle(Color.textSecondary).lineLimit(2)
                 }
             }
             Spacer(minLength: 0)

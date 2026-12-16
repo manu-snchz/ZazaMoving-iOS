@@ -11,6 +11,9 @@ struct NavigationCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            if let journey = navigation.journey {
+                LegBar(legs: journey.legs, currentLeg: navigation.progress?.legIndex, height: 22)
+            }
             if let progress = navigation.progress, progress.offRouteCount >= NavigationTracker.offRouteWarnCount {
                 offRouteBanner
             }
@@ -18,12 +21,12 @@ struct NavigationCard: View {
                 icon
                 VStack(alignment: .leading, spacing: 3) {
                     Text(navigation.title)
-                        .font(.headline)
+                        .font(.title3.weight(.bold))
                         .fixedSize(horizontal: false, vertical: true)
                     if !navigation.detail.isEmpty {
                         Text(navigation.detail)
                             .font(.subheadline)
-                            .foregroundStyle(.secondary)
+                            .foregroundStyle(Color.textSecondary)
                             .fixedSize(horizontal: false, vertical: true)
                     }
                 }
@@ -44,11 +47,14 @@ struct NavigationCard: View {
 
             if expanded, let journey = navigation.journey {
                 Divider()
-                LegList(journey: journey, currentLeg: navigation.progress?.legIndex)
+                ScrollView {
+                    LegList(journey: journey, currentLeg: navigation.progress?.legIndex)
+                }
+                .frame(maxHeight: 260)
             }
 
+            boardingButton
             HStack(spacing: 10) {
-                boardingButton
                 Spacer(minLength: 0)
                 Button {
                     withAnimation { expanded.toggle() }
@@ -88,9 +94,9 @@ struct NavigationCard: View {
         default: color = .gray
         }
         return Image(systemName: navigation.symbol)
-            .font(.system(size: 22, weight: .bold))
+            .font(.system(size: 24, weight: .bold))
             .foregroundStyle(.white)
-            .frame(width: 46, height: 46)
+            .frame(width: 52, height: 52)
             .background(navigation.progress?.phase == .arrived ? Color.green : color, in: RoundedRectangle(cornerRadius: 12))
             .accessibilityHidden(true)
     }
@@ -107,11 +113,11 @@ struct NavigationCard: View {
                 FreeTimeLeft(since: since)
             }
             .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.textSecondary)
         }
         if let stop = navigation.relevantBiziStop {
             HStack(spacing: 6) {
-                Text(stop.name).font(.caption).foregroundStyle(.secondary).lineLimit(1)
+                Text(stop.name).font(.caption).foregroundStyle(Color.textSecondary).lineLimit(2)
                 Spacer(minLength: 4)
                 BiziCounts(stop: stop, compact: true)
             }
@@ -131,7 +137,7 @@ struct NavigationCard: View {
                         .font(.footnote)
                     Text("nav.stops_left \(progress.stopsLeft)")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                 }
             }
         }
@@ -144,13 +150,18 @@ struct NavigationCard: View {
             Button {
                 navigation.confirmBoarding()
             } label: {
-                switch mode {
-                case .bizi: Label("nav.board_bike", systemImage: "bicycle")
-                case .tram: Label("nav.board_tram", systemImage: "tram.fill")
-                default: Label("nav.board_bus", systemImage: "bus.fill")
+                Group {
+                    switch mode {
+                    case .bizi: Label("nav.board_bike", systemImage: "bicycle")
+                    case .tram: Label("nav.board_tram", systemImage: "tram.fill")
+                    default: Label("nav.board_bus", systemImage: "bus.fill")
+                    }
                 }
+                .font(.headline)
+                .frame(maxWidth: .infinity)
             }
             .buttonStyle(.borderedProminent)
+            .controlSize(.large)
         }
     }
 
@@ -170,7 +181,9 @@ struct NavigationCard: View {
                     point.resolving = false
                     planner.destination = .point(point)
                 }
-                model.sheet = .journey
+                // Se deja la ruta vieja y se buscan rutas nuevas desde aquí.
+                navigation.stop()
+                model.openJourney()
                 planner.planIfReady()
             }
             .buttonStyle(.bordered)

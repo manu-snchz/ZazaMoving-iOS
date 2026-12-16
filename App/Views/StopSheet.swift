@@ -50,7 +50,7 @@ struct StopSheet: View {
             } label: {
                 Image(systemName: model.isFavourite(stop.key) ? "star.fill" : "star")
                     .font(.title3)
-                    .foregroundStyle(model.isFavourite(stop.key) ? Color.yellow : Color.secondary)
+                    .foregroundStyle(model.isFavourite(stop.key) ? Color.yellow : Color.textSecondary)
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel(Text(LocalizedStringKey(model.isFavourite(stop.key) ? "favourite.remove" : "favourite.add")))
@@ -60,7 +60,7 @@ struct StopSheet: View {
                 Image(systemName: "xmark.circle.fill")
                     .font(.title2)
                     .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
                     .frame(width: 44, height: 44)
             }
             .accessibilityLabel(Text("common.close"))
@@ -85,7 +85,7 @@ struct StopSheet: View {
             }
         }
         .font(.subheadline)
-        .foregroundStyle(.secondary)
+        .foregroundStyle(Color.textSecondary)
     }
 
     // MARK: Botones
@@ -143,10 +143,10 @@ struct StopSheet: View {
         BiziCounts(stop: stop)
         if let bizi = stop.bizi {
             if bizi.inService {
-                Text("bizi.total_docks \(bizi.totalDocks)").font(.footnote).foregroundStyle(.secondary)
+                Text("bizi.total_docks \(bizi.totalDocks)").font(.footnote).foregroundStyle(Color.textSecondary)
             }
             if let updated = bizi.lastUpdated, let time = updated.split(separator: "T").last?.prefix(5) {
-                Text("bizi.last_update \(String(time))").font(.footnote).foregroundStyle(.secondary)
+                Text("bizi.last_update \(String(time))").font(.footnote).foregroundStyle(Color.textSecondary)
             }
         }
     }
@@ -159,7 +159,7 @@ struct StopSheet: View {
         case .loading:
             HStack(spacing: 10) {
                 ProgressView()
-                Text("arrivals.loading").foregroundStyle(.secondary)
+                Text("arrivals.loading").foregroundStyle(Color.textSecondary)
             }
         case .loaded(let arrivals):
             arrivalsList(arrivals)
@@ -173,7 +173,7 @@ struct StopSheet: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("arrivals.title").font(.headline)
             if arrivals.arrivals.isEmpty {
-                Text("arrivals.empty").foregroundStyle(.secondary)
+                Text("arrivals.empty").foregroundStyle(Color.textSecondary)
             } else {
                 VStack(spacing: 14) {
                     ForEach(Array(arrivals.sorted().enumerated()), id: \.offset) { _, arrival in
@@ -184,7 +184,7 @@ struct StopSheet: View {
             if arrivals.source.isSchedule {
                 Label("arrivals.schedule_note", systemImage: "clock")
                     .font(.footnote)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
             ForEach(arrivals.messages, id: \.self) { message in
                 Label(message, systemImage: "exclamationmark.triangle.fill")
@@ -199,7 +199,7 @@ struct StopSheet: View {
                     Text(updatedAt, style: .time)
                 }
                 .font(.caption)
-                .foregroundStyle(.tertiary)
+                .foregroundStyle(Color.textTertiary)
             }
         }
     }
@@ -212,7 +212,7 @@ struct StopSheet: View {
                 Image(systemName: "wifi.exclamationmark")
             }
             .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.textSecondary)
             if error != .noLiveTimes(.ruralBus) && error != .noLiveTimes(.notPublished) {
                 Button("common.retry") {
                     Task { await loader.load(stop, repository: model.arrivalsRepository, force: true) }
@@ -227,7 +227,7 @@ struct StopSheet: View {
     private var linesSection: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text("stop.lines_title").font(.headline)
-            Text("stop.lines_hint").font(.caption).foregroundStyle(.secondary)
+            Text("stop.lines_hint").font(.caption).foregroundStyle(Color.textSecondary)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 52), spacing: 8)], alignment: .leading, spacing: 8) {
                 ForEach(stop.lines, id: \.self) { line in
                     Button {

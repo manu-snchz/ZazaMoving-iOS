@@ -47,6 +47,8 @@ final class NavigationController {
 
     func start(_ journey: Journey, destination: String) {
         stopLoop()
+        model?.closeJourney()
+        model?.sheet = nil
         self.journey = journey
         destinationName = destination
         progress = nil
@@ -406,6 +408,23 @@ final class NavigationController {
         }
     }
 
+    /// "Luego: …" para la Live Activity.
+    private var nextDescription: String? {
+        guard let next = nextLeg, progress?.phase != .arrived else { return nil }
+        let line = next.line ?? ""
+        let towards = next.headsign ?? next.to.name
+        switch next.mode {
+        case .walk, .other:
+            return String(localized: "live.nav.then_walk \(next.to.name.isEmpty ? destinationName : next.to.name)")
+        case .bizi:
+            return String(localized: "live.nav.then_bizi \(next.from.name)")
+        case .bus:
+            return String(localized: "live.nav.then_bus \(line) \(towards)")
+        case .tram:
+            return String(localized: "live.nav.then_tram \(line) \(towards)")
+        }
+    }
+
     // MARK: Live Activity
 
     private func activityState() -> NavActivityAttributes.ContentState? {
@@ -416,10 +435,20 @@ final class NavigationController {
         } else if let first = departures?.first {
             chip = first == 0 ? String(localized: "nav.chip_now") : String(localized: "nav.chip_minutes \(first)")
         }
+        let now = Date()
+        var fraction = 1.0
+        if let journey, journey.end > journey.start {
+            let end = arrivalETA ?? journey.end
+            fraction = min(max(now.timeIntervalSince(journey.start) / max(end.timeIntervalSince(journey.start), 60), 0), 1)
+        }
         return NavActivityAttributes.ContentState(
             symbol: symbol, mode: leg.mode.rawValue, title: title, detail: detail,
             line: leg.mode.isTransit ? leg.line : nil, chip: chip,
-            arrival: arrivalETA ?? Date(), bikeSince: bikeSince, arrived: progress?.phase == .arrived
+            arrival: arrivalETA ?? now, bikeSince: bikeSince,
+            bikeMinutes: bikeSince.map { Int(now.timeIntervalSince($0) / 60) },
+            next: nextDescription,
+            progress: progress?.phase == .arrived ? 1 : (fraction * 20).rounded() / 20,
+            arrived: progress?.phase == .arrived
         )
     }
 

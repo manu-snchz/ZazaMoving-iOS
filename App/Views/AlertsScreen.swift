@@ -65,9 +65,9 @@ struct AlertsScreen: View {
     private func emptyRow(_ source: AlertSource) -> some View {
         if model.alerts.fetched(source) == nil {
             Text(LocalizedStringKey(model.alertFailures[source] != nil ? "alerts.never_loaded" : "alerts.loading"))
-                .foregroundStyle(.secondary)
+                .foregroundStyle(Color.textSecondary)
         } else {
-            Text(LocalizedStringKey(source == .tram ? "alerts.tram_none" : "alerts.bus_none")).foregroundStyle(.secondary)
+            Text(LocalizedStringKey(source == .tram ? "alerts.tram_none" : "alerts.bus_none")).foregroundStyle(Color.textSecondary)
         }
     }
 
@@ -121,11 +121,11 @@ struct AlertRow: View {
                 }
             }
             .font(.caption)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color.textSecondary)
             if !alert.stops.isEmpty {
                 Text("alerts.at_stops \(alert.stops.joined(separator: ", "))")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(Color.textSecondary)
             }
             if !alert.body.isEmpty {
                 Text(alert.body)

@@ -213,7 +213,7 @@ struct StopWidgetView: View {
 
     private func minutesText(_ minutes: Int?) -> String {
         guard let minutes else { return "–" }
-        return minutes == 0 ? String(localized: "arrival.now_short") : "\(minutes) min"
+        return minutes == 0 ? String(localized: "arrival.at_stop") : "\(minutes) min"
     }
 }
 

@@ -120,3 +120,10 @@ extension ArrivalEstimate {
         }
     }
 }
+
+extension Color {
+    /// Gris de texto secundario normal. Se usa en vez del estilo `.secondary`, que sobre fondos
+    /// translúcidos (paneles, hojas) dentro de zonas con scroll se mezcla con el fondo y no se ve.
+    static let textSecondary = Color(uiColor: .secondaryLabel)
+    static let textTertiary = Color(uiColor: .tertiaryLabel)
+}

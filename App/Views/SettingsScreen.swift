@@ -41,17 +41,17 @@ struct SettingsScreen: View {
                     let current = WalkingPace(rawValue: pace) ?? .normal
                     Text("pace.detail \(current.minutesPerKm) \(String(format: "%.1f", current.kmPerHour))")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                     Toggle(isOn: $accessible) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("settings.accessible")
-                            Text("settings.accessible_detail").font(.footnote).foregroundStyle(.secondary)
+                            Text("settings.accessible_detail").font(.footnote).foregroundStyle(Color.textSecondary)
                         }
                     }
                     Toggle(isOn: $bikeLanes) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("settings.bike_lanes")
-                            Text("settings.bike_lanes_detail").font(.footnote).foregroundStyle(.secondary)
+                            Text("settings.bike_lanes_detail").font(.footnote).foregroundStyle(Color.textSecondary)
                         }
                     }
                 } header: {
@@ -66,23 +66,23 @@ struct SettingsScreen: View {
                     }
                     Text(LocalizedStringKey(biziPass == BiziPass.yearOrMonth.rawValue ? "bizi_pass.detail_year" : "bizi_pass.detail_paid"))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                     Toggle(isOn: $smartBizi) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("settings.smart_bizi")
-                            Text("settings.smart_bizi_detail").font(.footnote).foregroundStyle(.secondary)
+                            Text("settings.smart_bizi_detail").font(.footnote).foregroundStyle(Color.textSecondary)
                         }
                     }
                     Toggle(isOn: $keepScreenOn) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("settings.keep_screen")
-                            Text("settings.keep_screen_detail").font(.footnote).foregroundStyle(.secondary)
+                            Text("settings.keep_screen_detail").font(.footnote).foregroundStyle(Color.textSecondary)
                         }
                     }
                     Toggle(isOn: $navigation3D) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("settings.nav_3d")
-                            Text("settings.nav_3d_detail").font(.footnote).foregroundStyle(.secondary)
+                            Text("settings.nav_3d_detail").font(.footnote).foregroundStyle(Color.textSecondary)
                         }
                     }
                 } header: {
@@ -139,11 +139,11 @@ struct SettingsScreen: View {
 
                 Section("settings.about") {
                     Text("settings.sources").font(.footnote)
-                    Text("settings.osm").font(.footnote).foregroundStyle(.secondary)
+                    Text("settings.osm").font(.footnote).foregroundStyle(Color.textSecondary)
                     Link("settings.source_code", destination: URL(string: "https://github.com/abeloris/ZazaMoving")!)
                     Link("settings.licence", destination: URL(string: "https://www.gnu.org/licenses/gpl-3.0.html")!)
-                    Text("settings.credits").font(.footnote).foregroundStyle(.secondary)
-                    Text("settings.credits_routing").font(.footnote).foregroundStyle(.secondary)
+                    Text("settings.credits").font(.footnote).foregroundStyle(Color.textSecondary)
+                    Text("settings.credits_routing").font(.footnote).foregroundStyle(Color.textSecondary)
                     LabeledContent("settings.version", value: version)
                 }
             }
@@ -158,7 +158,7 @@ struct SettingsScreen: View {
             Image(systemName: "exclamationmark.triangle.fill").foregroundStyle(.orange)
                 .accessibilityLabel(Text("settings.status.failed"))
         } else {
-            Text("\(count)").foregroundStyle(.secondary).monospacedDigit()
+            Text("\(count)").foregroundStyle(Color.textSecondary).monospacedDigit()
         }
     }
 }

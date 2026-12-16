@@ -54,7 +54,7 @@ struct PlacesList: View {
                                 ForEach(group.places) { place in row(place) }
                                     .onMove { offsets, destination in model.editPlaces { $0.move(inFolder: group.folder, from: offsets, to: destination) } }
                                 if group.places.isEmpty {
-                                    Text("folder.empty").font(.footnote).foregroundStyle(.secondary)
+                                    Text("folder.empty").font(.footnote).foregroundStyle(Color.textSecondary)
                                 }
                             }
                         } header: {
@@ -187,7 +187,7 @@ struct PlacesList: View {
                         .font(.caption.weight(.bold))
                     Image(systemName: PlaceIcons.symbol(model.places.folder(named: name)?.icon ?? "folder"))
                     Text(name)
-                    Text(verbatim: "\(count)").foregroundStyle(.secondary)
+                    Text(verbatim: "\(count)").foregroundStyle(Color.textSecondary)
                 }
             }
             .buttonStyle(.plain)

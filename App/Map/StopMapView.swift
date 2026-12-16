@@ -7,6 +7,8 @@ import ZazaCore
 /// guardadas y el punto suelto.
 struct MapOverlays: Equatable {
     var route: Journey?
+    /// "Cómo llegar" sin ruta todavía: origen y destino.
+    var endpoints: [Coordinates] = []
     var line: LineRoute?
     var places: [SavedPlace] = []
     var placesVersion = 0
@@ -28,6 +30,13 @@ struct StopMapView: UIViewRepresentable {
     var focus: FocusRequest?
     var showsUserLocation: Bool
     var overlays = MapOverlays()
+    /// Alto de los controles de SwiftUI de arriba (buscador, filtros…), desde el área segura.
+    var topInset: CGFloat = 0
+    /// Lo que tapa el mapa por abajo (panel de rutas, ficha abierta…), en puntos desde el borde de abajo
+    /// del mapa. Lo que se centra o se encuadra queda en la parte que se ve.
+    var bottomCover: CGFloat = 0
+    /// Navegando: alto de la tarjeta, para que la posición quede por encima (contentInset).
+    var navigationInset: CGFloat = 0
     var onSelect: (StopKey?) -> Void
     var onSelectPlace: (String) -> Void = { _ in }
     var onLongPress: (Coordinates) -> Void = { _ in }
@@ -50,6 +59,13 @@ struct StopMapView: UIViewRepresentable {
             zoomLevel: 13.5, animated: false
         )
         mapView.accessibilityLabel = String(localized: "map.accessibility")
+        // Ornamentos: la brújula arriba a la derecha (bajo los controles), la atribución abajo a la
+        // izquierda (a la derecha están los botones) y sin el logo.
+        mapView.logoView.isHidden = true
+        mapView.compassViewPosition = .topRight
+        mapView.compassViewMargins = CGPoint(x: 14, y: topInset + 10)
+        mapView.attributionButtonPosition = .bottomLeft
+        mapView.attributionButtonMargins = CGPoint(x: 10, y: 10)
 
         let tap = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTap(_:)))
         if let doubleTap = mapView.gestureRecognizers?.first(where: {
@@ -75,6 +91,17 @@ struct StopMapView: UIViewRepresentable {
             coordinator.applyStyle(dark: colorScheme == .dark)
         }
         mapView.showsUserLocation = showsUserLocation || overlays.tracking
+        if coordinator.appliedTopInset != topInset {
+            coordinator.appliedTopInset = topInset
+            mapView.compassViewMargins = CGPoint(x: 14, y: topInset + 10)
+        }
+        // Sólo navegando se mueve el centro del mapa (la flecha queda encima de la tarjeta). En el resto
+        // de casos el centrado se calcula a mano, para que el mapa no salte al abrir y cerrar paneles.
+        let inset = overlays.tracking ? navigationInset : 0
+        if coordinator.appliedBottomInset != inset {
+            coordinator.appliedBottomInset = inset
+            mapView.contentInset = UIEdgeInsets(top: 0, left: 0, bottom: inset, right: 0)
+        }
         coordinator.sync()
     }
 
@@ -85,12 +112,15 @@ struct StopMapView: UIViewRepresentable {
         weak var mapView: MLNMapView?
 
         private(set) var appliedDark: Bool?
+        var appliedTopInset: CGFloat = -1
+        var appliedBottomInset: CGFloat = -1
         private var styleReady = false
         private var appliedVersion = -1
         private var appliedFocusMode: BiziFocus?
         private var appliedSelection: StopKey?
         private var appliedFocusId: UUID?
         private var appliedRoute: Journey?
+        private var appliedEndpoints: [Coordinates] = []
         private var appliedLine: LineRoute?
         private var appliedPlacesVersion = -1
         private var appliedPin: Coordinates?
@@ -127,6 +157,8 @@ struct StopMapView: UIViewRepresentable {
                 style.setImage(image, forName: name)
             }
             style.setImage(PlaceIcons.pin(), forName: "dropped-pin")
+            style.setImage(PlaceIcons.pin(), forName: "route-destination")
+            style.setImage(Self.originImage(), forName: "route-origin")
             installOverlayLayers(in: style)
             installStopLayers(in: style)
             installPlaceLayers(in: style)
@@ -179,7 +211,7 @@ struct StopMapView: UIViewRepresentable {
             let casing = MLNLineStyleLayer(identifier: "route-casing", source: routeSource)
             casing.predicate = NSPredicate(format: "mode != %@", LegMode.walk.rawValue)
             casing.lineColor = NSExpression(forConstantValue: UIColor.white)
-            casing.lineWidth = NSExpression(forConstantValue: 10)
+            casing.lineWidth = NSExpression(forConstantValue: 12)
             casing.lineCap = NSExpression(forConstantValue: "round")
             casing.lineJoin = NSExpression(forConstantValue: "round")
             style.addLayer(casing)
@@ -187,7 +219,7 @@ struct StopMapView: UIViewRepresentable {
             let walk = MLNLineStyleLayer(identifier: "route-walk", source: routeSource)
             walk.predicate = NSPredicate(format: "mode == %@", LegMode.walk.rawValue)
             walk.lineColor = NSExpression(forConstantValue: UIColor(white: 0.35, alpha: 1))
-            walk.lineWidth = NSExpression(forConstantValue: 5)
+            walk.lineWidth = NSExpression(forConstantValue: 6)
             walk.lineCap = NSExpression(forConstantValue: "round")
             walk.lineDashPattern = NSExpression(forConstantValue: [0.1, 1.8])
             style.addLayer(walk)
@@ -199,7 +231,7 @@ struct StopMapView: UIViewRepresentable {
                 let layer = MLNLineStyleLayer(identifier: "route-\(mode.rawValue.lowercased())", source: routeSource)
                 layer.predicate = NSPredicate(format: "mode == %@", mode.rawValue)
                 layer.lineColor = NSExpression(forConstantValue: color)
-                layer.lineWidth = NSExpression(forConstantValue: 6)
+                layer.lineWidth = NSExpression(forConstantValue: 7)
                 layer.lineCap = NSExpression(forConstantValue: "round")
                 layer.lineJoin = NSExpression(forConstantValue: "round")
                 style.addLayer(layer)
@@ -208,11 +240,18 @@ struct StopMapView: UIViewRepresentable {
             // Origen, transbordos y destino.
             let endsSource = MLNShapeSource(identifier: "route-ends", features: [], options: nil)
             style.addSource(endsSource)
-            let ends = MLNCircleStyleLayer(identifier: "route-ends", source: endsSource)
-            ends.circleRadius = NSExpression(forConstantValue: 6)
-            ends.circleColor = NSExpression(forConstantValue: UIColor.white)
-            ends.circleStrokeWidth = NSExpression(forConstantValue: 3)
-            ends.circleStrokeColor = NSExpression(forConstantValue: UIColor(white: 0.2, alpha: 1))
+            let transfers = MLNCircleStyleLayer(identifier: "route-transfers", source: endsSource)
+            transfers.predicate = NSPredicate(format: "kind == %@", "transfer")
+            transfers.circleRadius = NSExpression(forConstantValue: 6)
+            transfers.circleColor = NSExpression(forConstantValue: UIColor.white)
+            transfers.circleStrokeWidth = NSExpression(forConstantValue: 3)
+            transfers.circleStrokeColor = NSExpression(forConstantValue: UIColor(white: 0.2, alpha: 1))
+            style.addLayer(transfers)
+            let ends = MLNSymbolStyleLayer(identifier: "route-ends", source: endsSource)
+            ends.predicate = NSPredicate(format: "kind != %@", "transfer")
+            ends.iconImageName = NSExpression(forKeyPath: "icon")
+            ends.iconAllowsOverlap = NSExpression(forConstantValue: true)
+            ends.iconIgnoresPlacement = NSExpression(forConstantValue: true)
             style.addLayer(ends)
         }
 
@@ -260,9 +299,9 @@ struct StopMapView: UIViewRepresentable {
 
         /// Ubicaciones guardadas y punto suelto: encima de todo.
         private func installPlaceLayers(in style: MLNStyle) {
-            let placesSource = MLNShapeSource(identifier: "places", features: [], options: nil)
+            let placesSource = MLNShapeSource(identifier: "saved-places", features: [], options: nil)
             style.addSource(placesSource)
-            let places = MLNSymbolStyleLayer(identifier: "places", source: placesSource)
+            let places = MLNSymbolStyleLayer(identifier: "saved-places", source: placesSource)
             places.iconImageName = NSExpression(forKeyPath: "icon")
             places.iconScale = zoomScale([11: 0.7, 15: 1.0])
             places.iconAllowsOverlap = NSExpression(forConstantValue: true)
@@ -304,8 +343,9 @@ struct StopMapView: UIViewRepresentable {
                 updateSelection(style: style)
             }
             let overlays = parent.overlays
-            if !routeApplied || appliedRoute != overlays.route {
+            if !routeApplied || appliedRoute != overlays.route || appliedEndpoints != overlays.endpoints {
                 appliedRoute = overlays.route
+                appliedEndpoints = overlays.endpoints
                 routeApplied = true
                 updateRoute(style: style)
             }
@@ -347,7 +387,7 @@ struct StopMapView: UIViewRepresentable {
                     fit(points, in: mapView)
                 } else {
                     mapView.setCenter(
-                        CLLocationCoordinate2D(latitude: focus.coordinate.latitude, longitude: focus.coordinate.longitude),
+                        visibleCenter(for: focus.coordinate, zoom: focus.zoom, in: mapView),
                         zoomLevel: focus.zoom, animated: true
                     )
                 }
@@ -366,12 +406,46 @@ struct StopMapView: UIViewRepresentable {
                 sw: CLLocationCoordinate2D(latitude: south, longitude: west),
                 ne: CLLocationCoordinate2D(latitude: north, longitude: east)
             )
-            // Abajo queda la hoja con la lista: se deja hueco para que la ruta se vea encima.
-            let bottom = max(mapView.bounds.height * 0.5, 200)
+            // Arriba quedan los controles y abajo el panel: la ruta se encuadra en el hueco del medio.
+            let height = mapView.bounds.height
+            var top = mapView.safeAreaInsets.top + parent.topInset + 24
+            var bottom = parent.bottomCover + 40
+            if top + bottom > height - 120 {
+                // Hueco demasiado pequeño (panel subido): se reparte lo que hay.
+                let scale = max(height - 120, 0) / max(top + bottom, 1)
+                top *= scale
+                bottom *= scale
+            }
             mapView.setVisibleCoordinateBounds(
-                bounds, edgePadding: UIEdgeInsets(top: 110, left: 40, bottom: bottom, right: 40),
+                bounds, edgePadding: UIEdgeInsets(top: top, left: 36, bottom: bottom, right: 36),
                 animated: true, completionHandler: nil
             )
+        }
+
+        /// El centro de cámara con el que `target` queda en medio de la parte visible del mapa
+        /// (entre los controles de arriba y lo que tape abajo), al zoom `zoom`.
+        private func visibleCenter(for target: Coordinates, zoom: Double, in mapView: MLNMapView) -> CLLocationCoordinate2D {
+            let height = mapView.bounds.height
+            guard height > 0 else { return Self.coordinate(target) }
+            let top = mapView.safeAreaInsets.top + parent.topInset
+            let bottom = min(parent.bottomCover, height * 0.7)
+            let visibleMiddle = (top + (height - bottom)) / 2
+            let shift = height / 2 - visibleMiddle // puntos: positivo = el objetivo tiene que subir
+            // Metros por punto en la proyección de MapLibre (mundo de 512 puntos a zoom 0).
+            let metersPerPoint = 40_075_016.686 * cos(target.latitude * .pi / 180) / (512 * pow(2, zoom))
+            let latitude = target.latitude - Double(shift) * metersPerPoint / 111_320
+            return CLLocationCoordinate2D(latitude: latitude, longitude: target.longitude)
+        }
+
+        /// Origen de la ruta: un círculo azul con borde blanco.
+        static func originImage(size: CGFloat = 22) -> UIImage {
+            UIGraphicsImageRenderer(size: CGSize(width: size, height: size)).image { context in
+                let rect = CGRect(x: 1, y: 1, width: size - 2, height: size - 2)
+                UIColor.white.setFill()
+                context.cgContext.fillEllipse(in: rect)
+                UIColor.systemBlue.setFill()
+                context.cgContext.fillEllipse(in: rect.insetBy(dx: 4, dy: 4))
+            }
         }
 
         private static func coordinate(_ c: Coordinates) -> CLLocationCoordinate2D {
@@ -425,28 +499,36 @@ struct StopMapView: UIViewRepresentable {
         private func updateRoute(style: MLNStyle) {
             guard let source = style.source(withIdentifier: "route") as? MLNShapeSource,
                   let endsSource = style.source(withIdentifier: "route-ends") as? MLNShapeSource else { return }
-            guard let journey = appliedRoute else {
+            func marker(_ position: Coordinates, kind: String) -> MLNPointFeature {
+                let feature = MLNPointFeature()
+                feature.coordinate = Self.coordinate(position)
+                feature.attributes = ["kind": kind, "icon": "route-\(kind)"]
+                return feature
+            }
+            guard let journey = appliedRoute, let first = journey.legs.first, let last = journey.legs.last else {
                 source.shape = MLNShapeCollectionFeature(shapes: [])
-                endsSource.shape = MLNShapeCollectionFeature(shapes: [])
+                // Sin ruta todavía: sólo origen y destino.
+                var ends: [MLNShape & MLNFeature] = []
+                if appliedEndpoints.count == 2 {
+                    ends = [marker(appliedEndpoints[0], kind: "origin"), marker(appliedEndpoints[1], kind: "destination")]
+                } else if let only = appliedEndpoints.first {
+                    ends = [marker(only, kind: "destination")]
+                }
+                endsSource.shape = MLNShapeCollectionFeature(shapes: ends)
                 return
             }
             let lines: [MLNShape & MLNFeature] = journey.legs.compactMap { leg in
                 polyline(leg.path, attributes: ["mode": leg.mode.rawValue])
             }
             source.shape = MLNShapeCollectionFeature(shapes: lines)
-            var ends: [MLNShape & MLNFeature] = []
-            for (index, leg) in journey.legs.enumerated() {
-                if index == 0 || leg.mode != .walk {
-                    let start = MLNPointFeature()
-                    start.coordinate = Self.coordinate(leg.from.position)
-                    ends.append(start)
-                }
+            var ends: [MLNShape & MLNFeature] = [marker(first.from.position, kind: "origin")]
+            for (index, leg) in journey.legs.enumerated() where index > 0 && leg.mode != .walk {
+                ends.append(marker(leg.from.position, kind: "transfer"))
             }
-            if let last = journey.legs.last {
-                let end = MLNPointFeature()
-                end.coordinate = Self.coordinate(last.to.position)
-                ends.append(end)
+            for (index, leg) in journey.legs.enumerated() where index < journey.legs.count - 1 && leg.mode != .walk {
+                ends.append(marker(leg.to.position, kind: "transfer"))
             }
+            ends.append(marker(last.to.position, kind: "destination"))
             endsSource.shape = MLNShapeCollectionFeature(shapes: ends)
         }
 
@@ -465,7 +547,7 @@ struct StopMapView: UIViewRepresentable {
         }
 
         private func updatePlaces(style: MLNStyle) {
-            guard let source = style.source(withIdentifier: "places") as? MLNShapeSource else { return }
+            guard let source = style.source(withIdentifier: "saved-places") as? MLNShapeSource else { return }
             var features: [MLNShape & MLNFeature] = []
             for place in parent.overlays.places {
                 let imageName = "place-\(place.icon)"
@@ -499,7 +581,7 @@ struct StopMapView: UIViewRepresentable {
             let area = CGRect(x: point.x - 24, y: point.y - 24, width: 48, height: 48)
 
             // Primero las ubicaciones guardadas: son las que ha puesto la persona.
-            let placeHits = mapView.visibleFeatures(in: area, styleLayerIdentifiers: ["places"])
+            let placeHits = mapView.visibleFeatures(in: area, styleLayerIdentifiers: ["saved-places"])
             if let id = nearest(placeHits, to: point, in: mapView, key: "id") {
                 parent.onSelectPlace(id)
                 return

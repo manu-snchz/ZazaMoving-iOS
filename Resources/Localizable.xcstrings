@@ -1,9 +1,6 @@
 {
   "sourceLanguage" : "es",
   "strings" : {
-    "–" : {
-
-    },
     "%@" : {
 
     },
@@ -340,6 +337,9 @@
         }
       }
     },
+    "arrival.minutes %@" : {
+
+    },
     "arrival.minutes %lld" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -595,6 +595,23 @@
         }
       }
     },
+    "bizi.bikes_short" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bikes"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bicis"
+          }
+        }
+      }
+    },
     "bizi.docks" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -608,6 +625,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Anclajes libres"
+          }
+        }
+      }
+    },
+    "bizi.docks_short" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Libres"
           }
         }
       }
@@ -866,6 +900,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En %lld min la Bizi cobra más"
+          }
+        }
+      }
+    },
+    "common.back" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Back"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Atrás"
           }
         }
       }
@@ -2692,6 +2743,47 @@
         }
       }
     },
+    "journey.bikes_badge %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "1 bike"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld bikes"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "1 bici"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld bicis"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "journey.bus_estimated" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2739,6 +2831,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Entendido, no volver a mostrar"
+          }
+        }
+      }
+    },
+    "journey.collapse" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Collapse panel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bajar el panel"
+          }
+        }
+      }
+    },
+    "journey.expand" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Expand panel"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subir el panel"
           }
         }
       }
@@ -2811,6 +2937,23 @@
         }
       }
     },
+    "journey.leave_at %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave at %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir a las %@"
+          }
+        }
+      }
+    },
     "journey.leave_at_label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2828,6 +2971,43 @@
         }
       }
     },
+    "journey.leave_in %@" : {
+
+    },
+    "journey.leave_in %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave in %lld min"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir en %lld min"
+          }
+        }
+      }
+    },
+    "journey.leave_in_badge %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave in %lld min"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sal en %lld min"
+          }
+        }
+      }
+    },
     "journey.leave_later" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2841,6 +3021,57 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Salir más tarde"
+          }
+        }
+      }
+    },
+    "journey.leave_now" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salir ahora"
+          }
+        }
+      }
+    },
+    "journey.leave_now_badge" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leave now"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sal ya"
+          }
+        }
+      }
+    },
+    "journey.leave_pick" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a time…"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elegir hora…"
           }
         }
       }
@@ -2943,6 +3174,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "El origen y el destino son el mismo sitio."
+          }
+        }
+      }
+    },
+    "journey.see_steps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "See the steps"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver los pasos"
           }
         }
       }
@@ -3330,6 +3578,94 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Llegada"
+          }
+        }
+      }
+    },
+    "live.nav.bike_minutes %@" : {
+
+    },
+    "live.nav.bike_minutes %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min on the bike"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld min en bici"
+          }
+        }
+      }
+    },
+    "live.nav.then_bizi %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Then: Bizi at %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luego: Bizi en %@"
+          }
+        }
+      }
+    },
+    "live.nav.then_bus %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Then: bus %@ → %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luego: bus %@ → %@"
+          }
+        }
+      }
+    },
+    "live.nav.then_tram %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Then: tram %@ → %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luego: tranvía %@ → %@"
+          }
+        }
+      }
+    },
+    "live.nav.then_walk %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Then: walk to %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luego: anda hasta %@"
           }
         }
       }

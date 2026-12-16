@@ -58,6 +58,14 @@ struct MapPoint: Identifiable, Hashable {
         savedId = saved.id
     }
 
+    /// Una parada como destino u origen de una ruta.
+    init(stop: Stop) {
+        id = "stop:" + stop.key.encode()
+        name = stop.name
+        detail = ""
+        position = stop.position
+    }
+
     init(dropped position: Coordinates) {
         id = "pin:\(position.latitude),\(position.longitude)"
         name = String(localized: "place.dropped")
@@ -72,14 +80,12 @@ enum ActiveSheet: Identifiable, Equatable {
     case stop(StopKey)
     case point(MapPoint)
     case search
-    case journey
 
     var id: String {
         switch self {
         case .stop(let key): return "stop:" + key.encode()
         case .point(let point): return "point:" + point.id
         case .search: return "search"
-        case .journey: return "journey"
         }
     }
 }
@@ -110,6 +116,8 @@ final class AppModel {
     private(set) var favouritesNearbyFirst: Bool
 
     var sheet: ActiveSheet?
+    /// "Cómo llegar" abierto: el mapa enseña origen, destino y las rutas en su propio panel.
+    var journeyOpen = false
     var focus: FocusRequest?
     var selectedTab: AppTab = .map
 
@@ -408,18 +416,29 @@ final class AppModel {
     func directions(to point: MapPoint) {
         planner.destination = .point(point)
         if planner.origin == nil { planner.origin = .myLocation }
-        sheet = .journey
-        selectedTab = .map
+        openJourney()
         planner.planIfReady()
     }
 
+    func openJourney() {
+        if planner.origin == nil { planner.origin = .myLocation }
+        sheet = nil
+        lineRoute = nil
+        selectedTab = .map
+        journeyOpen = true
+        planner.warmUp()
+        if planner.journeys.isEmpty && !planner.loading { planner.planIfReady() }
+    }
+
+    func closeJourney() {
+        journeyOpen = false
+        planner.cancel()
+        planner.closeDetail()
+        planner.selected = nil
+    }
+
     func directions(to stop: Stop) {
-        var point = MapPoint(dropped: stop.position)
-        point.id = "stop:" + stop.key.encode()
-        point.name = stop.name
-        point.detail = ""
-        point.resolving = false
-        directions(to: point)
+        directions(to: MapPoint(stop: stop))
     }
 }
 

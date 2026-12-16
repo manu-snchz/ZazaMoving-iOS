@@ -22,7 +22,7 @@ struct PlaceEditor: View {
                     TextField("place.name_hint", text: $place.name)
                         .textInputAutocapitalization(.sentences)
                     if !place.address.isEmpty {
-                        Text(place.address).font(.footnote).foregroundStyle(.secondary)
+                        Text(place.address).font(.footnote).foregroundStyle(Color.textSecondary)
                     }
                 }
                 Section("place.save_in") {

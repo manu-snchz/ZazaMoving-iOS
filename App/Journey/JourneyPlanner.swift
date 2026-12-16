@@ -35,6 +35,7 @@ final class JourneyPlanner {
     func setFilter(_ value: JourneyFilter) {
         filter = value
         if let selected, !visibleJourneys.contains(selected) { self.selected = nil }
+        if selected == nil, let first = visibleJourneys.first { preview(first) }
     }
 
     private(set) var journeys: [Journey] = []
@@ -44,6 +45,15 @@ final class JourneyPlanner {
     private(set) var problem: Problem?
     /// La ruta que se ve en el mapa.
     var selected: Journey?
+    /// La ruta abierta en detalle en el panel (con el botón "Iniciar").
+    private(set) var detail: Journey?
+
+    func openDetail(_ journey: Journey) {
+        preview(journey)
+        detail = journey
+    }
+
+    func closeDetail() { detail = nil }
 
     enum Problem: Equatable {
         case needDestination, needLocation, samePlace
@@ -74,6 +84,7 @@ final class JourneyPlanner {
         planTask?.cancel()
         journeys = []
         selected = nil
+        detail = nil
         error = nil
         finished = false
         guard destination != nil else {
@@ -94,6 +105,7 @@ final class JourneyPlanner {
         }
         problem = nil
         loading = true
+        focusEndpoints()
         let departure = departure
         let options = AppSettings.planOptions
         guard let service = model?.journeyService else { return }
@@ -103,6 +115,8 @@ final class JourneyPlanner {
                 self.journeys = update.journeys
                 self.finished = update.finished
                 self.error = update.error
+                // La primera opción se ve en el mapa en cuanto llega (antes había que tocarla).
+                if self.selected == nil, let first = self.visibleJourneys.first { self.preview(first) }
                 if update.finished { self.loading = false }
             }
             self?.loading = false
@@ -116,8 +130,25 @@ final class JourneyPlanner {
 
     /// Lo que hay que encuadrar en el mapa para ver la ruta elegida.
     func preview(_ journey: Journey) {
+        guard selected != journey else { return }
         selected = journey
         model?.focus = FocusRequest(fitting: journey.legs.flatMap(\.path))
+    }
+
+    /// Lo que se ve en el mapa antes de tener rutas: origen y destino.
+    func focusEndpoints() {
+        let points = [coordinate(of: origin ?? .myLocation), coordinate(of: destination)].compactMap { $0 }
+        if points.count == 2 {
+            model?.focus = FocusRequest(fitting: points)
+        } else if let only = points.first {
+            model?.focus = FocusRequest(coordinate: only, zoom: 15.5)
+        }
+    }
+
+    /// Salir a otra hora: `nil` = ahora.
+    func setDeparture(_ date: Date?) {
+        departure = date
+        planIfReady()
     }
 
     /// Precalienta la red de bus, las calles y la conexión con Transitous.

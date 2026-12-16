@@ -51,8 +51,6 @@ struct RootView: View {
             PlaceSheet(point: point)
         case .search:
             SearchSheet()
-        case .journey:
-            JourneyScreen()
         }
     }
 

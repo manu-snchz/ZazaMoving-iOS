@@ -27,7 +27,7 @@ struct NearbyScreen: View {
                 let ranked = results
                 if ranked.isEmpty {
                     Text(LocalizedStringKey(model.stops.isEmpty ? "nearby.loading" : "search.no_results"))
-                        .foregroundStyle(.secondary)
+                        .foregroundStyle(Color.textSecondary)
                 } else {
                     ForEach(ranked, id: \.stop.key) { item in
                         Button {
